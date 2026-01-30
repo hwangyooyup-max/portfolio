@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hwang Yoo-Yup — Diaspora by Division (Exhibition Proposal)</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fafaf9;         /* stone-50 */
+      --ink: #0f172a;        /* slate-900 */
+      --muted: #57534e;      /* stone-600 */
+      --line: #e7e5e4;       /* stone-200 */
+      --panel: #ffffff;
+      --shadow: 0 14px 30px -24px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius-lg: 26px;
+      --max: 1180px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    h1,h2,h3,h4,.serif{
+      font-family: "Cormorant Garamond", Georgia, serif;
+      letter-spacing: .2px;
+      margin: 0;
+    }
+
+    a{ color: inherit; }
+    .container{ max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    .section{ padding: 64px 0; }
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .pill{
+      display:inline-block;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(6px);
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.9);
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); background: #ffffff; border-color: #d6d3d1; }
+    .btn.primary{
+      background: var(--ink);
+      color: #fff;
+      border-color: rgba(255,255,255,.18);
+    }
+    .btn.primary:hover{ background: #111827; border-color: rgba(255,255,255,.22); }
+    .btn.ghost{
+      background: rgba(255,255,255,.10);
+      color: #fff;
+      border-color: rgba(255,255,255,.30);
+    }
+    .btn.ghost:hover{ background: rgba(255,255,255,.14); }
+
+    /* Top nav */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250,250,249,.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      height: 64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 20px;
+    }
+    .brand{
+      display:flex;
+      flex-direction:column;
+      line-height: 1.05;
+    }
+    .brand .name{ font-size: 20px; font-weight: 600; }
+    .brand .sub{ font-size: 12px; color: var(--muted); letter-spacing:.08em; text-transform: uppercase; }
+
+    .navlinks{
+      display:flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+    .navlinks a{
+      text-decoration:none;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 10px 6px;
+      border-bottom: 2px solid transparent;
+      transition: color .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+    .navlinks a:hover{ color: var(--ink); }
+    .navlinks a:focus{ outline: none; }
+    .navlinks a.active{ color: var(--ink); border-color: var(--ink); font-weight: 600; }
+
+    /* Cover / hero */
+    .cover{
+      position: relative;
+      min-height: 78vh;
+      border-radius: var(--radius-lg);
+      overflow:hidden;
+      border: 1px solid var(--line);
+      background: #000;
+      box-shadow: var(--shadow);
+    }
+    .cover::before{
+      content:"";
+      position:absolute; inset:0;
+      background-image: var(--cover-image);
+      background-size: cover;
+      background-position: center 45%;
+      filter: saturate(1.02) contrast(1.02);
+      transform: scale(1.01);
+    }
+    .cover::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(to bottom, rgba(0,0,0,.66), rgba(0,0,0,.34), rgba(0,0,0,.72));
+    }
+    .cover-inner{
+      position:relative;
+      z-index:2;
+      min-height: 78vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 70px 18px;
+    }
+    .cover h1{
+      font-size: clamp(42px, 6vw, 74px);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.02;
+      margin-top: 14px;
+    }
+    .cover p{
+      margin: 18px auto 0;
+      max-width: 820px;
+      color: rgba(255,255,255,.90);
+      font-size: clamp(16px, 2.1vw, 22px);
+      line-height: 1.55;
+    }
+    .cover .btnrow{
+      margin-top: 28px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      justify-content:center;
+    }
+    .cover .credit{
+      position:absolute;
+      left: 18px;
+      bottom: 14px;
+      color: rgba(255,255,255,.60);
+      font-size: 11px;
+      font-style: italic;
+      z-index: 2;
+    }
+
+    /* Overview block (page 02 vibe) */
+    .overview{
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #000;
+      box-shadow: var(--shadow);
+    }
+    .overview::before{
+      content:"";
+      position:absolute; inset:0;
+      background-image: var(--overview-image);
+      background-size: cover;
+      background-position: center 50%;
+      transform: scale(1.01);
+    }
+    .overview::after{
+      content:"";
+      position:absolute; inset:0;
+      background: rgba(0,0,0,.58);
+    }
+    .overview-inner{
+      position:relative;
+      z-index:2;
+      padding: 44px 22px;
+    }
+    .overview-inner h2{
+      color: rgba(255,255,255,.92);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .overview-inner .copy{
+      margin-top: 14px;
+      max-width: 940px;
+      color: rgba(255,255,255,.92);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .overview-inner .copy p{ margin: 0 0 14px; }
+    .overview-inner .copy p:last-child{ margin-bottom: 0; }
+    .overview-inner .btnrow{ margin-top: 18px; display:flex; flex-wrap:wrap; gap:10px; }
+
+    /* Layout helpers */
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+    @media (max-width: 900px){
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .navlinks{ gap: 10px; }
+    }
+    .kicker{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .kicker h2{
+      font-size: 38px;
+      font-weight: 600;
+    }
+    .kicker p{
+      margin: 0;
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .muted{ color: var(--muted); }
+    .small{ font-size: 12px; color: var(--muted); }
+
+    /* Lists */
+    .list{
+      margin: 0; padding: 0;
+      list-style: none;
+    }
+    .list li{
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      display:flex;
+      gap: 14px;
+      align-items:flex-start;
+    }
+    .list li:first-child{ border-top: none; }
+    .list .meta{
+      min-width: 90px;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .list .body{ flex: 1; }
+    .list .body .title{ font-weight: 600; }
+    .list .body .sub{ margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    /* Works grid */
+    .works-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px){ .works-grid{ grid-template-columns: 1fr; } }
+    .work{
+      border-radius: 16px;
+      overflow:hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .work .img{
+      aspect-ratio: 4 / 3;
+      background: #f5f5f4;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: #a8a29e;
+      font-size: 12px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+    }
+    .work .cap{
+      padding: 14px 14px 16px;
+    }
+    .work .cap .t{ font-weight: 600; }
+    .work .cap .m{ margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+    /* PDF embed */
+    .pdfwrap{
+      border-radius: var(--radius-lg);
+      overflow:hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .pdfbar{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: rgba(250,250,249,.95);
+      border-bottom: 1px solid var(--line);
+    }
+    .pdfbar .left{ display:flex; flex-direction:column; gap: 2px; }
+    .pdfbar .left .h{ font-weight: 600; }
+    .pdfbar .left .s{ font-size: 12px; color: var(--muted); }
+    .pdfwrap iframe{
+      width: 100%;
+      height: 76vh;
+      border: 0;
+      display:block;
+      background: #fff;
+    }
+
+    /* Footer */
+    footer{
+      padding: 44px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Navigation -->
+  <header class="nav" role="banner">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="name serif">Hwang Yoo-Yup</div>
+          <div class="sub">Diaspora by Division</div>
+        </div>
+
+        <nav class="navlinks" aria-label="Primary">
+          <a href="#proposal" class="active">Proposal</a>
+          <a href="#works">Works</a>
+          <a href="#exhibitions">Exhibitions</a>
+          <a href="#resources">Resources</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PROPOSAL (Front / Cover) -->
+    <section id="proposal" class="section">
+      <div class="container">
+
+        <div class="cover" style="--cover-image:url('./assets/img/HYY_UNKN_Song-of-the-Jar_PA-OL_028.jpg');">
+          <div class="cover-inner">
+            <div>
+              <span class="pill">Exhibition Proposal</span>
+
+              <h1 class="serif">Diaspora by Division</h1>
+
+              <p>
+                Hwang Yoo-Yup (黃琉燁) &nbsp;·&nbsp; <em>Painter of Earth</em>
+              </p>
+
+              <div class="btnrow" role="group" aria-label="Proposal actions">
+                <a class="btn primary" href="#proposal-pdf">Read Proposal PDF</a>
+                <a class="btn ghost" href="#proposal-overview">Exhibition Overview</a>
+                <a class="btn ghost" href="#contact">Contact</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="credit">Image © Hwang Yoo-Yup Estate (research archive)</div>
+        </div>
+
+        <div id="proposal-overview" class="overview" style="--overview-image:url('./assets/img/HYY_UNKN_Song-of-the-Jar_PA-OL_028.jpg'); margin-top: 18px;">
+          <div class="overview-inner">
+            <h2>Exhibition Overview</h2>
+            <div class="copy">
+              <p>
+                <strong>Diaspora by Division</strong> proposes a focused retrospective of Hwang Yoo-Yup, positioning his mature work
+                within a specifically Korean form of displacement—internal migration following the upheavals of mid-twentieth-century history.
+              </p>
+              <p>
+                Unlike transnational diaspora, this rupture is regional and unresolved: separation from origin, family, and place persists
+                as an embodied condition. Hwang’s paintings return to land, labor, animals, villages, and roads—motifs functioning as sites of memory,
+                endurance, and loss.
+              </p>
+              <p>
+                Earthen tonalities, dense surfaces, and restrained expressive intensity form a language of vitality without sentimentality.
+                The exhibition is designed to travel, adapting to host venues while preserving a clear narrative arc.
+              </p>
+            </div>
+
+            <div class="btnrow">
+              <a class="btn primary" href="#proposal-pdf">Open the PDF</a>
+              <a class="btn ghost" href="#works">View Works</a>
+            </div>
+
+            <div class="small" style="margin-top: 12px;">
+              Tip: Place your PDFs at <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; color: rgba(255,255,255,.90);">/assets/pdfs/</span>.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROPOSAL PDF -->
+    <section id="proposal-pdf" class="section">
+      <div class="container">
+
+        <div class="kicker">
+          <div>
+            <h2 class="serif">Proposal PDF</h2>
+            <p>Downloadable + embedded document for curators, cultural institutions, and sponsors.</p>
+          </div>
+          <div>
+            <a class="btn" href="./assets/pdfs/Hwang_YooYup_Exhibition_Proposal.pdf" download>Download PDF</a>
+          </div>
+        </div>
+
+        <div class="pdfwrap">
+          <div class="pdfbar">
+            <div class="left">
+              <div class="h">Hwang Yoo-Yup — Exhibition Proposal</div>
+              <div class="s">If the PDF does not render in your browser, use the download button.</div>
+            </div>
+            <div>
+              <a class="btn" href="./assets/pdfs/Hwang_YooYup_Exhibition_Proposal.pdf" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+          </div>
+
+          <iframe
+            title="Hwang Yoo-Yup Exhibition Proposal PDF"
+            src="./assets/pdfs/Hwang_YooYup_Exhibition_Proposal.pdf">
+          </iframe>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section id="works" class="section">
+      <div class="container">
+
+        <div class="kicker">
+          <div>
+            <h2 class="serif">Works</h2>
+            <p>Selected works (expandable). Start small; grow into a catalogue over time.</p>
+          </div>
+          <div class="small">Recommended: organize by decade or medium.</div>
+        </div>
+
+        <div class="works-grid">
+          <!-- Replace placeholders with real images + metadata -->
+          <article class="work">
+            <div class="img">Add image</div>
+            <div class="cap">
+              <div class="t">Untitled (Jar Motif)</div>
+              <div class="m">Oil on canvas (assumed) · Year unknown · Dimensions unknown</div>
+            </div>
+          </article>
+          <article class="work">
+            <div class="img">Add image</div>
+            <div class="cap">
+              <div class="t">Untitled (Figure / Village)</div>
+              <div class="m">Medium unknown · Year unknown</div>
+            </div>
+          </article>
+          <article class="work">
+            <div class="img">Add image</div>
+            <div class="cap">
+              <div class="t">Untitled (Ox Motif)</div>
+              <div class="m">Medium unknown · Year unknown</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="small" style="margin-top: 14px;">
+          Suggested caption format: <strong>Title</strong>, Year · Medium · Dimensions · Collection / Courtesy (if applicable).
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXHIBITIONS -->
+    <section id="exhibitions" class="section">
+      <div class="container">
+
+        <div class="kicker">
+          <div>
+            <h2 class="serif">Exhibitions</h2>
+            <p>Confirmed and selected entries can be listed here; add “Research in progress” below as needed.</p>
+          </div>
+          <div class="small">Maintain two lists: Solo / Group.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="padding: 18px;">
+            <div class="pill">Solo</div>
+            <ul class="list" style="margin-top: 10px;">
+              <li>
+                <div class="meta">1976</div>
+                <div class="body">
+                  <div class="title">Hwang Yoo-Yup Oil Painting Exhibition</div>
+                  <div class="sub">Busan (see flyer)</div>
+                </div>
+              </li>
+              <li>
+                <div class="meta">1981</div>
+                <div class="body">
+                  <div class="title">Oil Painting Exhibition</div>
+                  <div class="sub">New York City (see flyer)</div>
+                </div>
+              </li>
+            </ul>
+
+            <div style="margin-top: 14px; display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn" href="./assets/pdfs/1976_HwangYooYupOilPaintingExhibition_Busan_Flyer.pdf" target="_blank" rel="noopener">1976 Flyer (PDF)</a>
+              <a class="btn" href="./assets/pdfs/1981_OilPaintingExhibitionbyHwangYooYup_NYC_Flyer.pdf" target="_blank" rel="noopener">1981 Flyer (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 18px;">
+            <div class="pill">Group</div>
+            <ul class="list" style="margin-top: 10px;">
+              <li>
+                <div class="meta">1998</div>
+                <div class="body">
+                  <div class="title">The 66th Figurative Exhibition of Gusangjeon</div>
+                  <div class="sub">Seoul (catalogue)</div>
+                </div>
+              </li>
+            </ul>
+
+            <div style="margin-top: 14px; display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn" href="./assets/pdfs/1998_The66thFigurativeExhibitionofGusangjeon_Seoul_Catalogue.pdf" target="_blank" rel="noopener">1998 Catalogue (PDF)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 18px; margin-top: 14px;">
+          <div class="pill">Research Status</div>
+          <p class="muted" style="margin: 10px 0 0; line-height: 1.6;">
+            Research is ongoing. Additional exhibitions, checklists, and documentation will be added as dates and venues are verified.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="section">
+      <div class="container">
+
+        <div class="kicker">
+          <div>
+            <h2 class="serif">Resources</h2>
+            <p>Chronology, bibliography, and archive materials. Keep this factual and list-driven.</p>
+          </div>
+          <div class="small">Museum utility formatting.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="padding: 18px;">
+            <div class="pill">Illustrated Chronology</div>
+            <ul class="list" style="margin-top: 10px;">
+              <li>
+                <div class="meta">1916</div>
+                <div class="body">
+                  <div class="title">Born in Pyongyang</div>
+                  <div class="sub">Formative years under colonial period (context to be expanded with sources).</div>
+                </div>
+              </li>
+              <li>
+                <div class="meta">1950</div>
+                <div class="body">
+                  <div class="title">War & displacement</div>
+                  <div class="sub">Migration from North to South; long-term impact on subject matter.</div>
+                </div>
+              </li>
+              <li>
+                <div class="meta">1980s</div>
+                <div class="body">
+                  <div class="title">Mature “humanism” period</div>
+                  <div class="sub">Vitality motifs, earthen palette, dense surfaces.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card" style="padding: 18px;">
+            <div class="pill">Documents (PDF)</div>
+            <ul class="list" style="margin-top: 10px;">
+              <li>
+                <div class="meta">Thesis</div>
+                <div class="body">
+                  <div class="title">Thesis on Hwang Yoo-Yup</div>
+                  <div class="sub">Reference document (Korean). Use for verified dates and citations.</div>
+                </div>
+              </li>
+              <li>
+                <div class="meta">1997</div>
+                <div class="body">
+                  <div class="title">Art Korea feature</div>
+                  <div class="sub">Reference document (Korean).</div>
+                </div>
+              </li>
+              <li>
+                <div class="meta">KCCNY</div>
+                <div class="body">
+                  <div class="title">Diaspora within Korea — Korean Cultural Center New York</div>
+                  <div class="sub">Contextual framing document.</div>
+                </div>
+              </li>
+            </ul>
+
+            <div style="margin-top: 14px; display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn" href="./assets/pdfs/1983_ThesisonHwangYooYup_Book.pdf" target="_blank" rel="noopener">1983 Thesis (PDF)</a>
+              <a class="btn" href="./assets/pdfs/1997_ArtKorea_HwangYooYup_Original_Korean.pdf" target="_blank" rel="noopener">1997 Art Korea (PDF)</a>
+              <a class="btn" href="./assets/pdfs/Diaspora within Korea — Korean Cultural Center New York.pdf" target="_blank" rel="noopener">KCCNY PDF</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 18px; margin-top: 14px;">
+          <div class="pill">Rights & Reproduction</div>
+          <p class="muted" style="margin: 10px 0 0; line-height: 1.6;">
+            All images and documents are provided for research and curatorial review. Reproduction or publication may require permission
+            from the rights holder(s). Contact the project organizer for requests.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+
+        <div class="kicker">
+          <div>
+            <h2 class="serif">Contact</h2>
+            <p>Replace placeholders with your preferred email and any institutional mailing information.</p>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 22px;">
+          <div class="grid-2" style="gap: 18px;">
+            <div>
+              <div class="pill">Inquiries</div>
+              <p class="muted" style="margin: 10px 0 0; line-height: 1.7;">
+                For venue interest, partnerships, sponsorship, or research requests:
+              </p>
+              <p style="margin: 10px 0 0; font-weight: 600;">
+                Email: <a href="mailto:your.email@example.com">your.email@example.com</a>
+              </p>
+              <p class="small" style="margin-top: 10px;">
+                (Update this email before publishing.)
+              </p>
+            </div>
+
+            <div>
+              <div class="pill">Project Notes</div>
+              <p class="muted" style="margin: 10px 0 0; line-height: 1.7;">
+                This site is a living archive. Additional works, verified exhibition entries, and translated references will be added as research progresses.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="serif" style="font-size: 18px; color: var(--ink);">Hwang Yoo-Yup — Diaspora by Division</div>
+      <div style="margin-top: 6px;">Prepared for curatorial review · minimal single-file site</div>
+      <div style="margin-top: 10px;">© <span id="y"></span></div>
+    </div>
+  </footer>
+
+  <script>
+    // Year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Highlight active nav link on scroll (tiny, optional convenience)
+    const sections = ['proposal','works','exhibitions','resources','contact'].map(id => document.getElementById(id));
+    const links = Array.from(document.querySelectorAll('.navlinks a'));
+    const setActive = (id) => links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if (visible && visible.target && visible.target.id) setActive(visible.target.id);
+    }, { root: null, threshold: [0.35, 0.55, 0.7] });
+
+    sections.forEach(s => s && observer.observe(s));
+  </script>
+</body>
+</html>
